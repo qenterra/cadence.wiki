@@ -1,28 +1,31 @@
 # Cadence
 
-Cadence is a native local music player for macOS 26 and later. It keeps the library on the Mac, preserves source files during import, and focuses on lossless playback, tags, smart collections, playlists, synchronized lyrics, and a quiet Apple-style interface.
+Cadence is a native local music player and library manager for macOS 26 and
+later. It preserves source files during import and keeps managed music,
+artwork, lyrics, playlists, tags, and recovery data on the Mac.
 
-## Documentation
+## Start here
 
-- [Getting Started](Getting-Started)
-- [Library and Import](Library-and-Import)
-- [Playback](Playback)
-- [Lyrics and LRC](Lyrics-and-LRC)
-- [Tags and Collections](Tags-and-Collections)
-- [Architecture](Architecture)
-- [Building from Source](Building-from-Source)
-- [Privacy and Security](Privacy-and-Security)
-- [Troubleshooting](Troubleshooting)
+| Goal | Guide |
+| --- | --- |
+| Build and open Cadence | [Getting Started](Getting-Started) |
+| Understand the product | [Feature Overview](Feature-Overview) |
+| Import music safely | [Library and Import](Library-and-Import) |
+| Configure playback | [Playback](Playback) |
+| Use synchronized lyrics | [Lyrics and LRC](Lyrics-and-LRC) |
+| Organize with tags | [Tags and Collections](Tags-and-Collections) |
+| Diagnose a problem | [Troubleshooting](Troubleshooting) |
 
-## Project status
+## Product status
 
-Cadence is in early development. The public repository is source-only and does not currently provide signed binaries or a GitHub Release.
+Cadence is a source-only development project. The repository does not
+currently provide a signed, notarized, App Store, or GitHub binary release.
 
-## Links
+## Project links
 
 - [Source code](https://github.com/QenTerra/cadence)
 - [Issue tracker](https://github.com/QenTerra/cadence/issues)
+- [README](https://github.com/QenTerra/cadence#readme)
 - [MIT License](https://github.com/QenTerra/cadence/blob/main/LICENSE)
-- [Buy Me a Coffee](https://buymeacoffee.com/qenterra)
 
-Created by Nikita Melnychenko (QenTerra).
+Cadence is created and maintained by Nikita Melnychenko (QenTerra).
