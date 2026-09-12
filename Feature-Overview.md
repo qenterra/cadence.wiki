@@ -1,38 +1,44 @@
 # Feature Overview
 
-Cadence brings a managed local library, native playback, organization, and
-lyrics into one macOS application. It does not provide a streaming catalog or
-modify source files selected for import.
+Cadence 1.0.0 brings a managed local music library, native playback,
+organization, and lyrics into one macOS application. It does not supply a
+streaming catalog, and importing music leaves the selected source files intact.
 
-## Library
+## Library and Home
 
-- Review files and duplicates before import.
-- Copy confirmed media into `~/Music/Cadence.library` under stable track IDs.
-- Link matching line-timed LRC files.
+- Review audio files, folders, duplicates, and matching LRC files before import.
+- Copy confirmed media into the managed Cadence folder you choose.
+- Browse tracks, albums, artists, playlists, tags, and smart collections.
+- Find favorite tracks, albums, and artists in separate Home sections.
+- Revisit Recently Played, including tracks that are also favorites.
 - Move managed items to recoverable Cadence Trash and restore them later.
 
-## Playback
+## Playback and lyrics
 
-- Use an `AVAudioEngine` PCM path for supported stereo files.
-- Fall back to the system player when the route or format requires it.
-- Control playback from Cadence, media keys, Control Center, queue, and Now
-  Playing.
-- Inspect source format, sample rate, channels, backend, and output route.
+- Play managed music or open an audio file from Finder as a temporary queue.
+- Control playback from the player bar, Now Playing, media keys, and Control Center.
+- Inspect the current audio format, backend, and output route in Audio Path.
+- Follow line-timed lyrics, seek by selecting a timed line, and edit LRC timestamps.
+- Use Cadence Mode for an artwork-colored background and keyboard effects.
 
 ## Organization and editing
 
-- Browse tracks, albums, artists, playlists, tags, and smart collections.
-- Apply hierarchical tags without changing the audio file's metadata.
-- Search the library and follow contextual navigation.
-- Edit lyrics, timestamps, and artwork on managed library records.
+Hierarchical tags, rule-based smart collections, and ordered playlists serve
+different organization needs. Artwork and lyrics can be edited on managed
+records without rewriting the original imported files.
 
-## Interface and accessibility
+## Optional remote libraries
 
-- System, Light, and Dark appearances.
-- First-run guidance plus replayable Help chapters.
-- Keyboard navigation, VoiceOver labels, and reduced-motion behavior in the
-  production UI.
+Configure WebDAV or Google Drive in Settings to read a remote library manifest
+and play its media through a bounded local cache. Remote Media is disconnected
+by default and does not upload your local library when connected. See
+[Privacy and Security](Privacy-And-Security) before configuring a provider.
 
-For implementation details, use [Architecture](Architecture). For current
-manual release gaps, start with [Troubleshooting](Troubleshooting) and the
-repository README.
+## Interface
+
+System, Light, and Dark appearances share native table selection, configurable
+track columns, and labeled controls. Cadence includes first-run guidance,
+replayable Help chapters, and reduced-motion behavior. Hardware-specific audio,
+VoiceOver, and motion acceptance remain separate from automated tests.
+
+Continue with [Getting Started](Getting-Started) or [Architecture](Architecture).

@@ -1,51 +1,44 @@
 # UI System
 
-Cadence uses a calm Soft Graphite shell, system typography, monochrome controls,
-original artwork, and native macOS interaction patterns. The interface avoids
-decorative islands and geometry that moves when selection changes.
+Cadence uses Soft Graphite surfaces, system typography, monochrome controls,
+artwork, and native macOS interaction patterns. Reusable presentation comes
+from QenTerraDesignTokens, QenTerraComponents, and QenTerraMediaComponents;
+Cadence retains library data, playback actions, and application coordination.
 
-## Product shell
+## Shell and workspaces
 
-- The toolbar is an opaque raised graphite surface.
-- The navigation rail is 72 points collapsed and 220 points expanded.
-- Icons keep the same anchor during expansion.
-- Hover and selection remain clipped to visible rail bounds.
-- The workspace receives all remaining width and height.
-- The bottom player is a separate full-width functional layer.
+The navigation rail keeps icon anchors stable as it expands. The central
+workspace fills the available area above the full-width player. Tags, Smart
+Collections, and Playlists share a resizable two-pane layout while keeping
+their own browsing, editing, and playback behavior.
 
-## Shared workspace
-
-Tags, Smart Collections, and Playlists share one resizable two-pane contract:
-
-- leading pane: 230–420 points;
-- 68-point pane header with an 18-point horizontal inset;
-- 52-point rows with 10-point list and internal insets;
-- continuous 6-point row radius;
-- selection inset from pane edges and dividers;
-- detail empty states centered below, not across, the header.
+Home presents favorite tracks, albums, and artists separately, followed by
+Recently Played. Settings groups playback, library, interface, and app controls.
+About resource links use a quiet surface with hover feedback.
 
 ## Track tables
 
-Track lists reuse thumbnail artwork, compact metadata, light separators, a
-restrained hover surface, and sortable headers. Default columns are Song,
-Album, and Time. Artist appears below the track title and format appears as a
-small badge. Optional columns and widths remain user-configurable.
+Track titles and artists share the leading content column. Album, Year, and
+Time are visible by default and can be configured. Headers align with their
+row values, and the options button occupies a consistent trailing slot.
+Selection uses a background fill without the previous white row outline and
+does not change row geometry. The current queue track no longer has a waveform
+decoration beside its duration.
 
-## Appearance
+## Appearance and motion
 
-Cadence supports System, Light, and Dark appearances. System follows the live
-macOS appearance instead of caching the previous explicit theme. Accent colors
-are intentionally constrained by the product rather than user-selectable.
+System follows macOS appearance; Light and Dark provide explicit choices.
+Cadence Mode uses artwork colors for its animated background and keyboard
+effects. Timed lyrics retain a clear active line, and Reduce Motion reduces
+spatial effects. Missing artwork or lyrics produces a defined fallback.
 
-The Icon Composer source contains light- and dark-appearance renditions; macOS
-chooses the matching compiled app-icon asset automatically.
+## Accessibility and verification
 
-## Accessibility
+Native table keyboard selection, labeled controls, and visible playback states
+support navigation. Automated tests and synthetic screenshots exercise layout
+and state; they do not replace VoiceOver, target-hardware audio, or frame-pacing
+acceptance.
 
-- native keyboard multi-selection and Command-A are preserved;
-- icon-only controls have labels and state;
-- active queue, repeat, shuffle, and audio profile states are visible;
-- Reduce Motion removes spatial transitions;
-- text and separators retain contrast in both themes;
-- selection never changes row geometry.
-
+See the canonical [UI guide](https://github.com/QenTerra/cadence/blob/main/docs/UI_SYSTEM.md),
+[testing guide](https://github.com/QenTerra/cadence/blob/main/docs/TESTING.md), and
+[Playback](Playback).

@@ -1,30 +1,28 @@
 # Cadence
 
 - [Home](Home)
-
-## Use
-
 - [Getting Started](Getting-Started)
 - [Feature Overview](Feature-Overview)
-- [Library and Import](Library-and-Import)
+
+## Listen and organize
+
+- [Library and Import](Library-And-Import)
 - [Playback](Playback)
-- [Lyrics and LRC](Lyrics-and-LRC)
-- [Tags and Collections](Tags-and-Collections)
-- [Troubleshooting](Troubleshooting)
-
-## Understand
-
-- [Privacy and Security](Privacy-and-Security)
+- [Lyrics and LRC](Lyrics-And-LRC)
+- [Tags and Collections](Tags-And-Collections)
 - [UI System](UI-System)
 
-## Build
+## Build and maintain
 
-- [Building from Source](Building-from-Source)
 - [Architecture](Architecture)
+- [Building from Source](Building-From-Source)
+- [Development](Development)
+- [Release Process](Release-Process)
+- [Troubleshooting](Troubleshooting)
 
 ## Policies
 
-- [Privacy Policy](https://github.com/QenTerra/cadence/blob/main/PRIVACY.md)
-- [Security Policy](https://github.com/QenTerra/cadence/blob/main/SECURITY.md)
-- [Terms of Use](https://github.com/QenTerra/cadence/blob/main/TERMS_OF_USE.md)
-- [MIT License](https://github.com/QenTerra/cadence/blob/main/LICENSE)
+- [Privacy and Security](Privacy-And-Security)
+- [Contributing](https://github.com/QenTerra/cadence/blob/main/CONTRIBUTING.md)
+- [Security policy](https://github.com/QenTerra/cadence/blob/main/SECURITY.md)
+- [License](https://github.com/QenTerra/cadence/blob/main/LICENSE)

@@ -8,21 +8,24 @@ independent clocks.
 
 Cadence chooses between two playback paths:
 
-- **PCM** uses `AVAudioEngine` for supported stereo PCM and lossless files.
+- **PCM** uses `AVAudioEngine` for supported mono or stereo PCM and lossless files.
 - **Native** preserves system handling for formats, multichannel material, and
   routes that need it.
 
 The selected route is shown in Now Playing under **Audio Path**, together with
 the file format, sample rate, channel count, and output device.
 
-## Routing profiles
+## Routing and preferences
 
-- **Adaptive** chooses the safest backend for the source and current output.
-- **Pure** prioritizes an unaltered supported PCM path.
-- **Immersive** allows supported system spatialization behavior.
+Routing is automatic. AirPlay, multichannel, and Dolby Atmos sources use the
+Native backend; supported mono and stereo PCM sources can use AVAudioEngine.
+Cadence reports source and route capabilities without treating spatialized
+stereo as a native Atmos mix.
 
-Cadence reports only capabilities it can verify. Spatialized stereo is not
-labelled Dolby Atmos, and a stereo source does not become a native Atmos mix.
+Playback settings include queue restoration, previous-button behavior, seek
+and volume steps, normalization, crossfade, and reconnect behavior. A restored
+queue starts paused. Track ReplayGain is used only when the file supplies it;
+crossfade applies to normal advancement between tracks.
 
 ## Queue behavior
 
@@ -47,3 +50,6 @@ Gapless means there is no artificial silence between consecutive files. It is
 especially useful for live recordings, DJ mixes, and albums where one track
 continues into the next.
 
+
+See [Lyrics and LRC](Lyrics-And-LRC), [Library and Import](Library-And-Import),
+and [Troubleshooting](Troubleshooting).

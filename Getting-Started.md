@@ -1,47 +1,50 @@
 # Getting Started
 
-Cadence is a native local music player and library manager for macOS 26 and
-later. Version 0.1.0 is an early source-only build: there is no signed,
-notarized, App Store, or GitHub binary release yet.
+Cadence 1.0.0 (build 3) runs on Apple silicon Macs with macOS 26 or later.
+Intel and universal binaries are not included.
 
-## What Cadence manages
+## Install
 
-Cadence copies confirmed imports into a package at:
+1. Download [Cadence-1.0.0-arm64.dmg](https://github.com/QenTerra/cadence/releases/download/v1.0.0/Cadence-1.0.0-arm64.dmg)
+   from the [official release](https://github.com/QenTerra/cadence/releases/tag/v1.0.0).
+   Compare its SHA-256 with the attached `Cadence-1.0.0-SHA256SUMS.txt`.
+2. Open the DMG, drag Cadence to **Applications**, and launch it from there.
+3. The app is ad-hoc signed, not Developer ID signed, and **not notarized**.
+   If Gatekeeper blocks the first launch and you trust the download, use
+   **Open Anyway** for Cadence in **System Settings > Privacy & Security**.
+   See [Apple's instructions](https://support.apple.com/en-gb/102445).
 
-```text
-~/Music/Cadence.library
-```
+This release requires a manual download. It does not change the Sparkle feed
+and is not offered as an automatic update.
 
-The original files you selected remain unchanged. The managed package contains
-Cadence's audio copies, artwork, linked lyrics, metadata, import manifests, and
-recoverable Trash. It is a working library, not a backup of your source music.
+## Add music
 
-## First launch
+Choose the managed Cadence folder on this Mac or a connected local drive.
+Import audio files or folders, review duplicates, and confirm the copy. Cadence
+keeps the original files untouched and stores its managed media, artwork, lyrics,
+and recoverable Trash together. The catalog remains in sandboxed Application
+Support, associated with that folder's library identity.
 
-1. Build and run Cadence from Xcode using the instructions in
-   [Building from Source](Building-from-Source).
-2. Open **Import Music** from the sidebar.
-3. Choose files or a folder, or drag supported audio into the window.
-4. Review metadata, duplicate decisions, and linked LRC files.
-5. Confirm the import. Cadence does not write to its package during Scan or
-   Review.
-6. Browse the result in All Tracks, Albums, or Artists.
+Opening a supported audio file from Finder creates a temporary playback queue.
+Use **Add to Library…** when you want to import the current file.
 
-## Main sections
+## Find and organize
 
-- **Library** provides recent music and the main listening surface.
-- **All Tracks**, **Albums**, and **Artists** browse the production catalog.
-- **Tags** organizes tracks with direct, inherited, and excluded assignments.
-- **Smart Collections** evaluates reusable rules without moving files.
-- **Playlists** preserves a manual track order.
-- **Import Music** runs Scan, Review, Import, and Complete.
-- **Trash** restores or permanently removes managed copies.
-- **Settings** controls playback, appearance, sidebar order, and project links.
+Home separates favorite tracks, albums, and artists from Recently Played.
+Browse the library by tracks, albums, artists, tags, playlists, or smart
+collections. Hierarchical tags and smart-collection rules organize the catalog
+without rewriting your source audio files.
 
-## Important limits
+Now Playing combines playback, queue, artwork, and line-timed lyrics. Select a
+timed lyric line to seek; use the Lyrics Editor to adjust text and timestamps.
+Cadence Mode adds an artwork-colored background and keyboard effects.
 
-- Cadence supports line-timed LRC lyrics, not word-level synchronization.
-- Spatialized stereo is not presented as Dolby Atmos.
-- The full build and test gate currently requires Xcode 27 locally.
-- Imported originals outside `Cadence.library` are never deleted by Cadence.
+Remote libraries connect only after you configure WebDAV or Google Drive in
+Settings. Read [Privacy](https://github.com/QenTerra/cadence/blob/main/PRIVACY.md)
+before connecting a provider.
 
+## Next
+
+- [Architecture](Architecture)
+- [Development](Development)
+- [Troubleshooting](Troubleshooting)

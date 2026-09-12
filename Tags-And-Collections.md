@@ -23,9 +23,6 @@ A track can receive a direct assignment. An album assignment is inherited by
 its tracks. A track-level exclusion can suppress an inherited tag without
 removing the album assignment.
 
-Tag suggestions remain suggestions: Cadence may propose a likely tag, but does
-not assign it automatically.
-
 ## Assigning tracks
 
 The selected tag exposes **Add Tracks…**. Its production library sheet supports
@@ -52,3 +49,5 @@ Playlists contain explicit ordered track references. Their order is manual and
 does not change when metadata or tags change. Use a playlist when sequence
 matters; use a smart collection when membership should follow rules.
 
+
+See [Library and Import](Library-And-Import) and [Feature Overview](Feature-Overview).

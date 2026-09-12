@@ -1,63 +1,29 @@
 # Architecture
 
-Cadence is a sandboxed SwiftUI application using Swift 6 strict concurrency,
-Observation, SwiftData, AVFoundation, and native macOS media services.
+Cadence separates SwiftUI presentation, application coordination, the managed-library file boundary, SwiftData persistence, playback services, and optional remote providers. Detailed and version-specific engineering documentation remains in [`docs/ARCHITECTURE.md`](https://github.com/QenTerra/cadence/blob/main/docs/ARCHITECTURE.md).
 
-```mermaid
-flowchart LR
-    UI[SwiftUI features] -->|intent| Model[CadenceAppModel]
-    Model --> Store[LibraryStore]
-    Store --> Repository[LibraryRepository]
-    Repository --> SwiftData[SwiftData store]
-    Model --> Import[ImportCoordinator]
-    Import --> Managed[Cadence.library]
-    Model --> Playback[PlaybackCoordinator]
-    Playback --> PCM[PCM backend]
-    Playback --> Native[Native backend]
-    Playback --> System[Media keys and Control Center]
-```
+## Components
 
-## Application state
+| Component | Responsibility | Boundary |
+| --- | --- | --- |
+| SwiftUI features and components | Present library, playback, metadata, lyrics, and settings | Main-actor view state and explicit user actions |
+| Managed library and import pipeline | Copy, index, recover, and remove user-selected media | User-authorised managed Cadence folder |
+| Persistence | SwiftData catalog, GRDB lyrics search, and catalog-migration integrity checks | Sandboxed Application Support; never a removable-media database |
+| Playback | Coordinate local and temporary external audio | AVFoundation, output routes, and media controls |
+| Providers | Resolve explicitly requested external metadata or media | Network boundary with provider-specific policy |
 
-`CadenceAppModel` is the main-actor application orchestrator. Feature
-extensions divide library navigation, tags, collections, playlists, import,
-playback, lyrics, artwork, search, and contextual navigation. Views render
-observable state and call model intents; they do not mutate SwiftData, managed
-files, or audio engines directly.
+## Shared packages
 
-Production starts through `CadenceAppModel.production(librarySession:)`. The
-shipping target has no synthetic library. Test fixtures live under
-`Tests/CadenceTests/Fixtures` and cannot be activated by a release build.
+QenTerraDesignTokens, QenTerraComponents, and QenTerraMediaComponents provide
+reusable presentation. QenTerraFoundation and QenTerraAudioAnalysis provide
+shared algorithms without UI dependencies. Cadence owns library models,
+application state, import policy, artwork loading, table coordination, and
+playback behavior.
 
-## Persistence
+WebDAV and Google Drive providers expose read-only manifest and media access.
+Remote playback uses a bounded local cache and verifies downloaded objects
+before handing local files to the audio backends.
 
-`LibraryRepository` owns the SwiftData container and versioned migrations.
-`LibraryStore` exposes paged catalog projections and derived counts. The schema
-stores tracks, albums, artists, artwork, tags, direct and inherited assignment
-state, playlists, smart collections, lyrics references, playback fields, and
-Trash metadata.
+## Decisions
 
-Schema changes require a new migration stage and temporary on-disk fixtures.
-Tests never run against the user's `~/Music/Cadence.library`.
-
-## Concurrency
-
-- UI-observable state stays on the main actor.
-- Repositories, hashing, inspection, import work, and playback isolate mutable
-  state behind explicit boundaries.
-- Cross-boundary values conform to `Sendable` where required.
-- Import and playback work propagate cancellation.
-
-## Project generation
-
-`project.yml` is the source of truth. `Cadence.xcodeproj` is generated and
-committed for convenience:
-
-```sh
-xcodegen generate --spec project.yml
-```
-
-The canonical Icon Composer document is `icon/Cadence.icon`. One source carries
-shared square variants for macOS and future iOS targets plus the circular
-watchOS declaration. The current target compiles only macOS renditions.
-
+Maintained architectural decisions belong under [`docs/decisions/`](https://github.com/QenTerra/cadence/tree/main/docs/decisions); temporary implementation plans do not belong in the Wiki.
