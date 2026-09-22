@@ -1,6 +1,6 @@
 # Building from Source
 
-Cadence 1.0.0 is available as an ad-hoc signed, non-notarized
+Cadence 1.0.2 is available as an ad-hoc signed, non-notarized
 [manual download](Getting-Started). Building from source requires an Apple
 silicon Mac, macOS 26 or later, Xcode 27 or later, Homebrew, and Git.
 
@@ -10,6 +10,7 @@ silicon Mac, macOS 26 or later, Xcode 27 or later, Homebrew, and Git.
 git clone https://github.com/QenTerra/cadence.git
 cd cadence
 brew bundle
+./scripts/configure_git_lfs.sh
 ./scripts/prepare_python_tools.sh
 xcodegen generate --spec project.yml
 open Cadence.xcodeproj
@@ -17,7 +18,7 @@ open Cadence.xcodeproj
 
 Follow the current [dependency instructions](https://github.com/QenTerra/cadence/blob/main/docs/DEPENDENCIES.md)
 before generating the project. Cadence consumes Swift packages for shared
-QenTerra components and algorithms, database access, OAuth, and updates; it is
+QenTerra components and algorithms, database access, and updates; it is
 not dependency-free. The release uses an immutable Design System dependency.
 
 Select the **Cadence** scheme and **My Mac**. Set `DEVELOPER_DIR` for the current

@@ -1,6 +1,6 @@
 # Feature Overview
 
-Cadence 1.0.0 is the first public release. It combines a managed local music
+Cadence 1.0.2 combines a managed local music
 library, native playback, organization, and lyrics in one macOS application. It does not supply a
 streaming catalog, and importing music leaves the selected source files intact.
 
@@ -26,13 +26,6 @@ streaming catalog, and importing music leaves the selected source files intact.
 Hierarchical tags, rule-based smart collections, and ordered playlists serve
 different organization needs. Artwork and lyrics can be edited on managed
 records without rewriting the original imported files.
-
-## Optional remote libraries
-
-Configure WebDAV or Google Drive in Settings to read a remote library manifest
-and play its media through a bounded local cache. Remote Media is disconnected
-by default and does not upload your local library when connected. See
-[Privacy and Security](Privacy-And-Security) before configuring a provider.
 
 ## Interface
 
